@@ -1,239 +1,188 @@
-# school-result-portal-aws
-A cloud-based school result portal deployed on AWS using Terraform
+# 🎓 School Result Portal (Dockerized)
 
-# Bright Future College – Student Result Portal (AWS)
+A Dockerized web application that simulates a student result checking portal for **Bright Future College**. The application is packaged using Docker and served with **Nginx**, making it portable, lightweight, and easy to deploy across different environments.
 
-## Live Application
-
-🌐 **Website:** http://3.8.10.238
-
-## GitHub Repository
-
-https://github.com/Adedoyin007/school-result-portal-aws
-
-## 🎥 Project Demo Video
-
-This video demonstrates:
-
-- Deploying the application with Terraform
-- Provisioning AWS infrastructure
-- Automatic application deployment using User Data
-- Accessing the live website
-- Verifying the Student Result Portal functionality
-
-▶ **Watch the Demo:** https://youtu.be/0jix8ngaV14
-
-## Project Overview
-
-This project is a cloud-based Student Result Portal deployed on AWS using Terraform. It allows students to check their academic results online by entering their details.
-
-# 🎓 School Result Portal on AWS using Terraform
-## 📌 Project Overview
-The **School Result Portal** is a cloud-based web application deployed on **Amazon Web Services (AWS)** using **Terraform Infrastructure as Code (IaC)**.
-This project demonstrates how infrastructure provisioning and application deployment can be fully automated. A single `terraform apply` command provisions an EC2 instance, configures networking and security, installs Nginx, deploys the web application, and serves the website automatically.
-The project showcases practical cloud engineering skills including Infrastructure as Code, Linux administration, web server configuration, AWS networking, and automated deployments.
 ---
-# Project Objectives
-The objective of this project was to:
-- Deploy a static school result portal on AWS.
-- Automate infrastructure provisioning using Terraform.
-- Configure an EC2 instance automatically with User Data.
-- Install and configure Nginx.
-- Deploy the application without manual file copying.
-- Demonstrate repeatable Infrastructure as Code deployment.
-- Produce complete project documentation suitable for portfolio presentation.
+
+## 📖 Project Overview
+
+This project demonstrates how to containerize a static web application using Docker. The application allows users to check student examination results through an intuitive web interface.
+
+Instead of installing a web server manually, the application is packaged into a Docker image, ensuring that it runs consistently on any machine with Docker installed.
+
 ---
-# Technologies Used
-- AWS EC2
-- AWS Security Groups
-- Terraform
-- Ubuntu Server
-- Bash Scripting
-- Nginx
+
+## 🚀 Features
+
+- Student Result Checking Portal
+- Responsive user interface
+- Docker containerization
+- Nginx web server
+- Lightweight Alpine Linux image
+- Runs on any operating system with Docker
+- Fast deployment using a single command
+
+---
+
+## 🛠 Technologies Used
+
 - HTML5
 - CSS3
 - JavaScript
-- JSON
+- Docker
+- Nginx
+- Alpine Linux
 - Git
 - GitHub
-- Visual Studio Code
+
 ---
-# Project Architecture
+
+## 📁 Project Structure
+
 ```
-                    Internet
-                        │
-                        ▼
-               AWS Security Group
-                HTTP (80) / SSH (22)
-                        │
-                        ▼
-                 Ubuntu EC2 Instance
-                        │
-                 Terraform User Data
-                        │
-          ┌─────────────┴─────────────┐
-          │                           │
-      Install Nginx            Copy Web Files
-          │                           │
-          └─────────────┬─────────────┘
-                        ▼
-             School Result Portal Website
-```
----
-# Project Structure
-```
-school-result-portal-aws/
+school-result-portal-docker/
 │
 ├── app/
-│   ├── assets/
 │   ├── index.html
-│   ├── script.js
-│   ├── students.json
-│   └── style.css
-│
-├── diagrams/
+│   ├── assets/
+│   ├── css/
+│   ├── js/
+│   └── students.json
 │
 ├── docs/
-│   ├── 01-project-overview.md
-│   ├── 02-terraform.md
-│   ├── 03-deployment.md
-│   ├── 04-testing.md
-│   └── 05-cost-analysis.md
-│
+├── diagrams/
 ├── screenshots/
-│
 ├── terraform/
-│   ├── main.tf
-│   ├── provider.tf
-│   ├── variables.tf
-│   ├── outputs.tf
-│   └── userdata.sh
-│
-├── LICENSE
-└── README.md
+├── Dockerfile
+├── README.md
+└── LICENSE
 ```
+
 ---
-# Features
-- Automated AWS infrastructure deployment
-- Infrastructure as Code using Terraform
-- Automatic Nginx installation
-- Automated website deployment
-- Secure access using AWS Security Groups
-- Dynamic public IP output
-- Website URL output after deployment
-- Fully reproducible deployment
+
+## 🐳 Docker Architecture
+
+```
+                Browser
+                    │
+                    ▼
+           Docker Container
+                    │
+                    ▼
+             Nginx Web Server
+                    │
+                    ▼
+      Bright Future College Portal
+```
+
 ---
-# Infrastructure Components
-The deployment provisions:
-- 1 Ubuntu EC2 Instance
-- Security Group
-- Public IP Address
-- Nginx Web Server
-- User Data Bootstrap Script
-Terraform automatically installs the required software and deploys the web application during instance creation.
----
-# Deployment Process
-Clone the repository:
+
+## 📦 Docker Image
+
+Build the Docker image
+
 ```bash
-git clone https://github.com/Adedoyin007/school-result-portal-aws.git
+docker build -t school-result-portal .
 ```
-Navigate into the Terraform directory:
+
+Verify the image
+
 ```bash
-cd school-result-portal-aws/terraform
+docker images
 ```
-Initialize Terraform:
+
+Run the container
+
 ```bash
-terraform init
+docker run -d -p 8080:80 --name school-result-portal-container school-result-portal
 ```
-Review the execution plan:
+
+View running containers
+
 ```bash
-terraform plan
+docker ps
 ```
-Deploy the infrastructure:
+
+Stop the container
+
 ```bash
-terraform apply
+docker stop school-result-portal-container
 ```
-Confirm by typing:
-```
-yes
-```
-Terraform will output:
-- Public IP Address
-- Website URL
-Open the website using:
-```
-http://PUBLIC-IP
-```
----
-# Testing
-The deployment was validated by confirming:
-- EC2 instance launched successfully
-- Security Group configured correctly
-- Nginx installed automatically
-- Website files deployed automatically
-- Result portal loaded successfully
-- Student result lookup functioning correctly
-- Terraform outputs displayed correctly
----
-# Cost Analysis
-The project was intentionally designed using low-cost AWS resources.
-| Resource | Estimated Cost |
-|-----------|----------------|
-| EC2 t3.micro | Low |
-| Security Group | Free |
-| Public IP | Included while instance is running |
-| Terraform | Free |
-| Nginx | Free |
-| Ubuntu | Free |
-The infrastructure can be destroyed at any time using:
+
+Remove the container
+
 ```bash
-terraform destroy
+docker rm school-result-portal-container
 ```
-to avoid unnecessary AWS charges.
+
 ---
-# Screenshots
-The repository includes screenshots showing:
-- Terraform Initialization
-- Terraform Plan
-- Terraform Apply
-- AWS EC2 Instance
-- AWS Security Group
-- Successful Website Deployment
-- Project Structure
-- Testing Results
+
+## ▶️ Running the Application
+
+Open your browser and visit
+
+```
+http://localhost:8080
+```
+
+The Bright Future College Student Result Portal should load successfully.
+
 ---
-# Learning Outcomes
-This project strengthened practical skills in:
-- AWS Cloud Computing
-- Infrastructure as Code
-- Terraform
-- Linux Administration
-- Bash Scripting
-- Nginx Configuration
-- Git Version Control
-- GitHub Project Management
-- Cloud Deployment Automation
+
+## 📷 Screenshots
+
+### Home Page
+
+_Add a screenshot of the homepage here._
+
+### Student Result
+
+_Add a screenshot showing a student's result._
+
+### Docker Container
+
+_Add a screenshot of `docker ps`._
+
 ---
-# Future Improvements
-Potential enhancements include:
-- HTTPS using AWS Certificate Manager
-- Custom Domain with Route 53
-- Application Load Balancer
-- Auto Scaling Group
-- S3 for Static Assets
-- CloudFront CDN
-- CI/CD Pipeline using GitHub Actions
-- Monitoring with Amazon CloudWatch
+
+## 📚 What I Learned
+
+Through this project I learned how to:
+
+- Build Docker images
+- Write a Dockerfile
+- Containerize a static web application
+- Serve applications with Nginx
+- Run Docker containers
+- Map container ports to host ports
+- Push projects to GitHub
+- Work with Docker on WSL2
+
 ---
-# Author
-**Emmanuel Adedoyin Peter**
-Cloud Engineer | AWS | Terraform | Linux | DevOps Enthusiast
+
+## 🔮 Future Improvements
+
+- Deploy to AWS EC2 using Docker
+- Push image to Docker Hub
+- Add Docker Compose
+- Deploy with Kubernetes
+- Configure GitHub Actions CI/CD
+- Add HTTPS with Nginx
+- Monitor containers with Prometheus and Grafana
+
+---
+
+## 👨‍💻 Author
+
+**Adedoyin Emmanuel**
+
+Aspiring Cloud & DevOps Engineer
+
 GitHub:
 https://github.com/Adedoyin007
----
-# License
-This project is licensed under the MIT License.
----
-⭐ If you found this project useful, please consider giving the repository a star.
 
-This README reflects the final version of the project you built, where terraform apply automatically provisions the EC2 instance, installs Nginx, copies the application files, and deploys the School Result Portal with no manual SSH or SCP steps required. It is suitable for both your GitHub portfolio and project submission.
+---
+
+## 📄 License
+
+This project is licensed under the MIT License.
