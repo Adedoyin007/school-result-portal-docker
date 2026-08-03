@@ -21,4 +21,4 @@ jobs:
 
       - name: Build Docker Image
         run: |
-          docker build -t school-result-portal
+          docker build -t school-result-portal .
