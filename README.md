@@ -1,188 +1,173 @@
-# 🎓 School Result Portal (Dockerized)
-
-A Dockerized web application that simulates a student result checking portal for **Bright Future College**. The application is packaged using Docker and served with **Nginx**, making it portable, lightweight, and easy to deploy across different environments.
-
+# 🎓 School Result Portal (Docker Edition)
+A Dockerized web application that simulates a **Student Result Checking Portal** for **Bright Future College**. The application is containerized using **Docker** and served with **Nginx**, demonstrating modern containerization practices for deploying static web applications.
 ---
-
-## 📖 Project Overview
-
-This project demonstrates how to containerize a static web application using Docker. The application allows users to check student examination results through an intuitive web interface.
-
-Instead of installing a web server manually, the application is packaged into a Docker image, ensuring that it runs consistently on any machine with Docker installed.
-
+# 📖 Project Overview
+This project demonstrates how to package and deploy a static website using Docker. Instead of installing and configuring a web server manually, the entire application is bundled into a Docker image, making it portable, lightweight, and easy to run on any system with Docker installed.
+The application allows students to search for and view their examination results through an intuitive web interface.
 ---
-
-## 🚀 Features
-
+# ✨ Features
 - Student Result Checking Portal
 - Responsive user interface
+- Dynamic student result lookup using JavaScript
 - Docker containerization
 - Nginx web server
-- Lightweight Alpine Linux image
-- Runs on any operating system with Docker
-- Fast deployment using a single command
-
+- Lightweight Alpine Linux base image
+- Cross-platform deployment
+- Fast startup and lightweight image
 ---
-
-## 🛠 Technologies Used
-
+# 🛠 Technologies Used
 - HTML5
 - CSS3
 - JavaScript
+- JSON
 - Docker
 - Nginx
 - Alpine Linux
 - Git
 - GitHub
-
 ---
-
-## 📁 Project Structure
-
-```
+# 📁 Project Structure
+```text
 school-result-portal-docker/
 │
 ├── app/
 │   ├── index.html
-│   ├── assets/
-│   ├── css/
-│   ├── js/
-│   └── students.json
+│   ├── style.css
+│   ├── script.js
+│   ├── students.json
+│   └── assets/
 │
-├── docs/
+├── demo/
 ├── diagrams/
+├── docs/
 ├── screenshots/
 ├── terraform/
+│
 ├── Dockerfile
+├── .dockerignore
 ├── README.md
 └── LICENSE
 ```
-
 ---
-
-## 🐳 Docker Architecture
-
-```
-                Browser
-                    │
-                    ▼
-           Docker Container
-                    │
-                    ▼
-             Nginx Web Server
-                    │
-                    ▼
+# 🐳 Docker Architecture
+```text
+                 Browser
+                     │
+                     ▼
+          Docker Container
+                     │
+                     ▼
+              Nginx Web Server
+                     │
+                     ▼
       Bright Future College Portal
 ```
-
 ---
-
-## 📦 Docker Image
-
-Build the Docker image
-
+# 🚀 Getting Started
+## Prerequisites
+Ensure you have the following installed:
+- Docker Desktop
+- Docker Engine
+- Git
+---
+# 📦 Clone the Repository
+```bash
+git clone https://github.com/Adedoyin007/school-result-portal-docker.git
+```
+```bash
+cd school-result-portal-docker
+```
+---
+# 🔨 Build the Docker Image
 ```bash
 docker build -t school-result-portal .
 ```
-
-Verify the image
-
+Verify the image:
 ```bash
 docker images
 ```
-
-Run the container
-
+---
+# ▶️ Run the Docker Container
 ```bash
 docker run -d -p 8080:80 --name school-result-portal-container school-result-portal
 ```
-
-View running containers
-
+Verify the container:
 ```bash
 docker ps
 ```
-
-Stop the container
-
+---
+# 🌐 Access the Application
+Open your browser and visit:
+```text
+http://localhost:8080
+```
+The Bright Future College Student Result Portal should now be running inside a Docker container.
+---
+# ☁️ Run Directly from Docker Hub
+Instead of building the image yourself, you can pull it directly from Docker Hub.
+Pull the image:
+```bash
+docker pull asiwaju007/school-result-portal:latest
+```
+Run the container:
+```bash
+docker run -d -p 8080:80 --name school-result-portal-container asiwaju007/school-result-portal:latest
+```
+---
+# 🛑 Stop the Container
 ```bash
 docker stop school-result-portal-container
 ```
-
-Remove the container
-
+---
+# 🗑 Remove the Container
 ```bash
 docker rm school-result-portal-container
 ```
-
 ---
-
-## ▶️ Running the Application
-
-Open your browser and visit
-
+# 🧹 Remove the Docker Image
+```bash
+docker rmi school-result-portal
 ```
-http://localhost:8080
-```
-
-The Bright Future College Student Result Portal should load successfully.
-
 ---
-
-## 📷 Screenshots
-
-### Home Page
-
-_Add a screenshot of the homepage here._
-
-### Student Result
-
+# 📷 Screenshots
+## Home Page
+_Add a screenshot of the application's home page._
+---
+## Student Result
 _Add a screenshot showing a student's result._
-
-### Docker Container
-
-_Add a screenshot of `docker ps`._
-
 ---
-
-## 📚 What I Learned
-
-Through this project I learned how to:
-
-- Build Docker images
-- Write a Dockerfile
-- Containerize a static web application
-- Serve applications with Nginx
-- Run Docker containers
-- Map container ports to host ports
-- Push projects to GitHub
-- Work with Docker on WSL2
-
+## Docker Container Running
+_Add a screenshot of the output from `docker ps`._
 ---
-
-## 🔮 Future Improvements
-
-- Deploy to AWS EC2 using Docker
-- Push image to Docker Hub
-- Add Docker Compose
-- Deploy with Kubernetes
+# 📚 Learning Outcomes
+This project strengthened my understanding of:
+- Docker fundamentals
+- Docker images
+- Docker containers
+- Docker Hub
+- Container networking
+- Port mapping
+- Nginx web server
+- Static website hosting
+- Git version control
+- GitHub project management
+- Working with Docker on WSL2
+---
+# 🔮 Future Improvements
+- Add Docker Compose support
+- Deploy the container to AWS EC2
+- Deploy using Amazon ECS
+- Deploy using Kubernetes
 - Configure GitHub Actions CI/CD
-- Add HTTPS with Nginx
-- Monitor containers with Prometheus and Grafana
-
+- Add HTTPS using Nginx
+- Add health checks
+- Integrate Prometheus and Grafana monitoring
 ---
-
-## 👨‍💻 Author
-
+# 👨‍💻 Author
 **Adedoyin Emmanuel**
-
 Aspiring Cloud & DevOps Engineer
-
-GitHub:
-https://github.com/Adedoyin007
-
+GitHub: https://github.com/Adedoyin007
+Docker Hub: https://hub.docker.com/u/asiwaju007
 ---
-
-## 📄 License
-
+# 📄 License
 This project is licensed under the MIT License.
