@@ -1,0 +1,9 @@
+version: "3.8"
+
+services:
+  school-result-portal:
+    image: asiwaju007/school-result-portal:latest
+    container_name: school-result-portal-container
+    ports:
+      - "8080:80"
+    restart: unless-stopped
