@@ -1,0 +1,145 @@
+name: CI/CD
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: postgres:15-alpine
+        env:
+          POSTGRES_USER: schooluser
+          POSTGRES_PASSWORD: schoolpass
+          POSTGRES_DB: schooldb
+        ports:
+          - 5432:5432
+        options: >
+          --health-cmd "pg_isready -U schooluser -d schooldb"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: '20'
+
+      - name: Install backend dependencies
+        run: |
+          cd backend
+          npm install
+
+      - name: Run ESLint
+        run: |
+          cd backend
+          npm run lint
+
+      - name: Run backend tests
+        env:
+          DB_HOST: localhost
+          DB_PORT: 5432
+          DB_USER: schooluser
+          DB_PASSWORD: schoolpass
+          DB_NAME: schooldb
+        run: |
+          cd backend
+          npm test
+
+  push-images:
+    runs-on: ubuntu-latest
+    needs: build-and-test
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Log in to Docker Hub
+        uses: docker/login-action@v3
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+
+      - name: Build and push frontend image
+        run: |
+          docker build -t ${{ secrets.DOCKERHUB_USERNAME }}/school-result-portal-frontend:latest .
+          docker push ${{ secrets.DOCKERHUB_USERNAME }}/school-result-portal-frontend:latest
+
+      - name: Build and push backend image
+        run: |
+          docker build -t ${{ secrets.DOCKERHUB_USERNAME }}/school-result-portal-api:latest ./backend
+          docker push ${{ secrets.DOCKERHUB_USERNAME }}/school-result-portal-api:latest
+
+  deploy-ec2:
+    runs-on: ubuntu-latest
+    needs: push-images
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v3
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-region: ${{ secrets.AWS_REGION }}
+
+      - name: Deploy to EC2 via SSH
+        uses: appleboy/ssh-action@v0.1.7
+        with:
+          host: ${{ secrets.EC2_HOST }}
+          username: ${{ secrets.EC2_USER }}
+          key: ${{ secrets.EC2_SSH_KEY }}
+          script: |
+            set -e
+            docker logout || true
+            echo "${{ secrets.DOCKERHUB_TOKEN }}" | docker login -u "${{ secrets.DOCKERHUB_USERNAME }}" --password-stdin
+
+            docker pull ${{ secrets.DOCKERHUB_USERNAME }}/school-result-portal-api:latest
+            docker pull ${{ secrets.DOCKERHUB_USERNAME }}/school-result-portal-frontend:latest
+            docker pull postgres:15-alpine
+
+            docker stop school-result-portal-frontend || true
+            docker rm school-result-portal-frontend || true
+            docker stop school-result-portal-api || true
+            docker rm school-result-portal-api || true
+            docker stop school-result-portal-db || true
+            docker rm school-result-portal-db || true
+
+            docker network create school-result-portal-net || true
+
+            docker run -d \
+              --name school-result-portal-db \
+              --network school-result-portal-net \
+              -e POSTGRES_USER=schooluser \
+              -e POSTGRES_PASSWORD=schoolpass \
+              -e POSTGRES_DB=schooldb \
+              -v school-result-portal-db-data:/var/lib/postgresql/data \
+              postgres:15-alpine
+
+            docker run -d \
+              --name school-result-portal-api \
+              --network school-result-portal-net \
+              -e DB_HOST=school-result-portal-db \
+              -e DB_PORT=5432 \
+              -e DB_USER=schooluser \
+              -e DB_PASSWORD=schoolpass \
+              -e DB_NAME=schooldb \
+              -p 5000:5000 \
+              ${{ secrets.DOCKERHUB_USERNAME }}/school-result-portal-api:latest
+
+            docker run -d \
+              --name school-result-portal-frontend \
+              --network school-result-portal-net \
+              -p 80:80 \
+              ${{ secrets.DOCKERHUB_USERNAME }}/school-result-portal-frontend:latest

@@ -1,4 +1,4 @@
-const API_BASE = "http://localhost:5000/api";
+const API_BASE = `${window.location.protocol}//${window.location.hostname}:5000/api`;
 
 async function checkResult() {
     const studentId = document.getElementById("studentId").value.trim().toUpperCase();

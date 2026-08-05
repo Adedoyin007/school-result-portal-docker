@@ -164,6 +164,23 @@ docker compose down
 
 ---
 
+# 🔐 CI/CD & Deployment Secrets
+
+To deploy automatically to AWS EC2 and push images to Docker Hub, set these GitHub Secrets:
+
+- `DOCKERHUB_USERNAME`
+- `DOCKERHUB_TOKEN`
+- `AWS_ACCESS_KEY_ID`
+- `AWS_SECRET_ACCESS_KEY`
+- `AWS_REGION`
+- `EC2_HOST`
+- `EC2_USER`
+- `EC2_SSH_KEY`
+
+The GitHub Actions workflow builds and tests the backend, pushes two images to Docker Hub, and deploys the frontend and backend containers to your EC2 host.
+
+---
+
 # ☁️ Run Directly from Docker Hub
 
 Instead of building the image locally, pull it directly from Docker Hub.
