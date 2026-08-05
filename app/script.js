@@ -1,6 +1,6 @@
-async function checkResult() {
+const API_BASE = "http://localhost:5000/api";
 
-    // Get Student ID
+async function checkResult() {
     const studentId = document.getElementById("studentId").value.trim().toUpperCase();
 
     if (studentId === "") {
@@ -9,44 +9,33 @@ async function checkResult() {
     }
 
     try {
+        const response = await fetch(`${API_BASE}/student/${studentId}`);
 
-        // Load students data
-        const response = await fetch("students.json");
-
-        if (!response.ok) {
-            throw new Error("Unable to load students.json");
-        }
-
-        const students = await response.json();
-
-        // Find the student
-        const student = students.find(s => s.studentId === studentId);
-
-        if (!student) {
+        if (response.status === 404) {
             alert("Student not found.");
             return;
         }
 
-        // Display student details
+        if (!response.ok) {
+            throw new Error("Unable to fetch student record.");
+        }
+
+        const student = await response.json();
+
         document.getElementById("studentName").textContent = student.name;
         document.getElementById("studentIDDisplay").textContent = student.studentId;
         document.getElementById("studentClass").textContent = student.class;
         document.getElementById("studentSession").textContent = student.session;
         document.getElementById("studentTerm").textContent = student.term;
-
-        // Display student's passport
         document.getElementById("studentPassport").src = `assets/images/${student.studentId}.jpg`;
 
-        // Display subjects
         const tbody = document.getElementById("subjectTable");
         tbody.innerHTML = "";
 
         let total = 0;
 
         Object.entries(student.subjects).forEach(([subject, score]) => {
-
             total += score;
-
             tbody.innerHTML += `
                 <tr>
                     <td>${subject}</td>
@@ -55,7 +44,6 @@ async function checkResult() {
             `;
         });
 
-        // Calculate average
         const average = (total / Object.keys(student.subjects).length).toFixed(1);
 
         let grade = "";
@@ -78,15 +66,12 @@ async function checkResult() {
             remark = "Needs Improvement";
         }
 
-        // Display summary
         document.getElementById("total").textContent = total;
         document.getElementById("average").textContent = average;
         document.getElementById("grade").textContent = grade;
         document.getElementById("remark").textContent = remark;
 
-        // Show result section
         document.getElementById("resultSection").style.display = "block";
-
     } catch (error) {
         console.error(error);
         alert("An error occurred while loading the result.");
