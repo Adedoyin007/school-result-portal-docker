@@ -1,5 +1,19 @@
 # 🎓 School Result Portal (Docker Edition)
 
+## CI/CD Pipeline
+
+This project uses GitHub Actions to automate the application delivery process.
+
+Every push to the `main` branch triggers the CI/CD pipeline:
+
+```text
+Build & Test
+      ↓
+Push Docker Image
+      ↓
+Deploy to AWS EC2
+
+
 A Dockerized **Student Result Checking Portal** for **Bright Future College**, built with HTML, CSS, and JavaScript, and served using **Nginx** inside a Docker container.
 
 This project demonstrates how to containerize a static web application, publish it to Docker Hub, and run it using either Docker or Docker Compose.
